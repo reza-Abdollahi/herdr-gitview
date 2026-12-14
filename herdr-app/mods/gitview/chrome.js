@@ -35,8 +35,7 @@ export function iconButton(t, id, icon, tip, onPress, { size = 22 } = {}) {
 
 // Opens herdr++'s session-aware Change Diagrams panel when that companion mod
 // is installed. The icon is bundled here so gitview remains self-contained.
-const diagramButton = (t, onPress) => iconButton(t, "gitview-diagram", null, "Change Diagrams", onPress,
-  { path: `${ICONS}/diagram.svg` });
+const diagramButton = (t, onPress) => iconButton(t, "gitview-diagram", "diagram", "Change Diagrams", onPress);
 
 export const icon = (name, size, color) => svg(`${ICONS}/${name}.svg`).size(size).flex_none().text_color(color);
 
