@@ -678,9 +678,9 @@ export default class GitList extends View {
     if (!tab || !work || !MODES[this.mode].actsOnWork) return;
     const view = liveView(viewIn(tab));
     if (!view || view.commit || view.root !== work.where.root || view.on !== work.where.on) return;
-    const there = work.findFile(view.path, view.section);
+    const there = work.peekFile(view.path, view.section);
     if (there) {
-      if (!work.row()) work.select(there);
+      if (!work.row() && work.index(there) >= 0) work.select(there);
       // Its rev moved (an agent wrote to it, it was staged in part): the
       // pane reloads it, and its header follows the counts.
       const now = work.viewFor(there);

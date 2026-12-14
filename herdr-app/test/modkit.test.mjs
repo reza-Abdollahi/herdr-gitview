@@ -28,6 +28,7 @@ test("watch batches: git's own churn and ignored folders don't count; the repo i
   assert.equal(batchPaths("/r", ["/r"]), "all");
   assert.equal(batchPaths("/r", Array.from({ length: 51 }, (_, i) => `/r/f${i}`)), "all");
   assert.deepEqual(batchPaths("/r", ["/r/.git/logs/HEAD"]), []);
+  assert.deepEqual(batchPaths("/r", ["/r/.git/fsmonitor--daemon/cookie"]), []);
 });
 
 test("watch batches on Windows: the app's \\\\?\\C:\\… paths are the repo git names C:/…, case aside", () => {

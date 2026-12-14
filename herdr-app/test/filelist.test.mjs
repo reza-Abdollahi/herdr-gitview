@@ -66,6 +66,17 @@ test("J into a folded folder (tree mode) unfolds it and selects the file", () =>
   assert.ok(l.rows.includes(first));
 });
 
+test("refreshing a folded tree can find the shown file without unfolding it", () => {
+  const l = list(status(["src/x.rs", "src/y.rs", "z.rs"]), true);
+  l.toggleFold(l.find("src/"));
+  assert.equal(l.rows.some((r) => r.key === "changes:src/x.rs"), false);
+  const hidden = l.peekFile("src/x.rs", "changes");
+  assert.equal(hidden.key, "changes:src/x.rs");
+  const visible = l.peekFile("z.rs", "changes");
+  assert.equal(visible.key, "changes:z.rs");
+  assert.equal(l.rows.some((r) => r.key === "changes:src/x.rs"), false);
+});
+
 // The header's "+A −D" (v1's rule: one entry per section, binary adds nothing).
 test("line totals count a file in both sections twice and skip binary files", async () => {
   const { lineTotals } = await import("../mods/gitview/model.js");

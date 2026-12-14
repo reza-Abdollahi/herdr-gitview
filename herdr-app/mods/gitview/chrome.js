@@ -33,6 +33,11 @@ export function iconButton(t, id, icon, tip, onPress, { size = 22 } = {}) {
     .child(svg(`${ICONS}/${icon}.svg`).size(Math.round(size * 0.62)));
 }
 
+// Opens herdr++'s session-aware Change Diagrams panel when that companion mod
+// is installed. The icon is bundled here so gitview remains self-contained.
+const diagramButton = (t, onPress) => iconButton(t, "gitview-diagram", null, "Change Diagrams", onPress,
+  { path: `${ICONS}/diagram.svg` });
+
 export const icon = (name, size, color) => svg(`${ICONS}/${name}.svg`).size(size).flex_none().text_color(color);
 
 // "+A −D" in the stats' colours, a zero side left out (v1's rule).
@@ -107,6 +112,7 @@ export function filesHeader(t, h) {
     .children(lineCounts(t, h.add, h.del))
     .child(pill(t, `${h.files} file${h.files === 1 ? "" : "s"}`))
     .child(spinner(t, h.loading))
+    .when(Boolean(h.onDiagram), (e) => e.child(diagramButton(t, h.onDiagram)))
     .when(h.wide, (e) =>
       e
         .child(iconButton(t, "gitview-tree", h.tree ? "list" : "list-tree", h.tree ? "Show as list (t)" : "Show as tree (t)", h.onTree))
@@ -124,6 +130,7 @@ export function subHeader(t, h) {
     .children(lineCounts(t, h.add, h.del))
     .when(Boolean(h.pill), (e) => e.child(pill(t, h.pill, { id: "gitview-sub-pill", onPress: h.onPill })))
     .child(spinner(t, h.loading))
+    .when(Boolean(h.onDiagram), (e) => e.child(diagramButton(t, h.onDiagram)))
     .when(Boolean(h.onSend), (e) => e.child(iconButton(t, "gitview-send", "send", "Send to an agent (p)", h.onSend)));
 }
 

@@ -250,10 +250,11 @@ export class Flash {
 }
 
 // A watch batch's paths that can change what gitview shows: repo-relative,
-// without git's object, log and lock writes or anything under the repo's
-// ignored folders (macOS watches those too: a build's output); "all" when
-// the batch names the root itself (the app's "refresh everything") or has
-// more than 50. On Windows the root (git's `C:/x`) and the batch's paths
+// without git's object, log, lock and fsmonitor daemon writes (each `git
+// status` touches a cookie there: refreshing on it never ends) or anything
+// under the repo's ignored folders (macOS watches those too: a build's
+// output); "all" when the batch names the root itself (the app's "refresh
+// everything") or has more than 50. On Windows the root (git's `C:/x`) and the batch's paths
 // (`\\?\C:\x\…`) are compared in one form, case aside (path.js).
 export function batchPaths(root, batch) {
   const r = key(canonical(root));
@@ -266,7 +267,7 @@ export function batchPaths(root, batch) {
     if (p === r || p === base) return "all";
     if (!p.startsWith(base)) continue;
     const rel = c.slice(base.length);
-    if (rel.startsWith(".git/objects/") || rel.startsWith(".git/logs/") || rel.endsWith(".lock")) continue;
+    if (rel.startsWith(".git/objects/") || rel.startsWith(".git/logs/") || rel.startsWith(".git/fsmonitor--daemon/") || rel.endsWith(".lock")) continue;
     if (ignored.some((d) => rel.startsWith(d))) continue;
     out.push(rel);
   }

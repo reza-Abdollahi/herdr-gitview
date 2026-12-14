@@ -13,6 +13,7 @@ import { renderRow, rowSize } from "./listview.js";
 import { COMMIT_ROW, commitRow, loadLog, logMove, openCommit, openLog, toggleLogFilter } from "./history.js";
 import { treeMode } from "./shared.js";
 import { editorLabel } from "./nvim.js";
+import { openOverlay } from "herdr";
 
 // Enter's label: the editor it starts there (nvim, vim, open, …).
 // On the row handed to herdr-nvim it brings the diff back.
@@ -29,6 +30,12 @@ const padded = (sizes) => [6, ...sizes, 6];
 // Takes the growing space as the rows do, so the commit box and the footer
 // stay at the bottom with no files, while loading or on an error.
 const empty = (t, text) => div().flex_1().min_h(0).px(16).py(12).text_color(t.dim).child(text);
+
+const changeDiagram = (where) => where?.root ? () => openOverlay({
+  mod: "herdr-plus-change-diagrams", kind: "dialog", width: 780, height: 670,
+  props: { source: where.commit ? "commit" : "working", cwd: where.root, machine: where.on,
+    ref: where.commit ?? null, base: where.base?.merge_base ?? null },
+}) : null;
 
 // A list of file rows (the changed files or a commit's).
 function filesBody(v, t, focused, list) {
@@ -64,6 +71,7 @@ export const MODES = {
       onNotes: (cx) => { v.setMode("notes", cx); cx.notify(); },
       onTree: (cx) => v.toggleTree(cx),
       onLog: (cx) => { openLog(v, cx); cx.notify(); },
+      onDiagram: changeDiagram(v.work?.where),
     }),
     body: (v, t, focused) => filesBody(v, t, focused, v.work),
     under: (v, t) => (v.scope === "worktree" && v.work
@@ -98,7 +106,7 @@ export const MODES = {
     header: (v, t) => {
       const c = v.commitFiles;
       const n = c?.files() ?? 0;
-      return subHeader(t, { title: c?.where.short ?? "", detail: c?.where.subject, ...c?.totals(), pill: `${n} file${n === 1 ? "" : "s"}`, onBack: (cx) => { v.setMode("log", cx); cx.notify(); } });
+      return subHeader(t, { title: c?.where.short ?? "", detail: c?.where.subject, ...c?.totals(), pill: `${n} file${n === 1 ? "" : "s"}`, onBack: (cx) => { v.setMode("log", cx); cx.notify(); }, onDiagram: changeDiagram(c?.where) });
     },
     body: (v, t, focused) => filesBody(v, t, focused, v.commitFiles),
     keys: [

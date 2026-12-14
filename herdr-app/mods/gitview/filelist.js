@@ -107,6 +107,13 @@ export class FileList {
     return this.rows.find((r) => r.kind === "file" && r.file.path === what) ?? null;
   }
 
+  // Find a file without unfolding its parent folders. Refreshes must preserve
+  // the person's tree-fold choices while the diff pane follows the same file.
+  peekFile(path, section) {
+    const match = (r) => r.kind === "file" && r.file.path === path && (!section || r.section.id === section);
+    return this.rows.find(match) ?? (this.tree ? listRows(this.status, { tree: true }).find(match) : null) ?? null;
+  }
+
   // A file row, unfolding the folders above it in tree mode.
   findFile(path, section) {
     const match = (r) => r.kind === "file" && r.file.path === path && (!section || r.section.id === section);

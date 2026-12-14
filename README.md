@@ -1,4 +1,4 @@
-# herdr-gitview
+# herdr-gitview — herdr++ Gitview
 
 [![CI](https://github.com/ChmaraX/herdr-gitview/actions/workflows/ci.yml/badge.svg)](https://github.com/ChmaraX/herdr-gitview/actions/workflows/ci.yml)
 [![Release](https://img.shields.io/github/v/release/ChmaraX/herdr-gitview)](https://github.com/ChmaraX/herdr-gitview/releases/latest)
@@ -12,6 +12,14 @@ A git view for the [Herdr](https://herdr.dev) app. Review what your agent
 changed: the changed files in the Changes panel, a syntax-highlighted diff
 beside them. Press `Enter` and the diff pane *becomes* your real nvim, at the
 line you're on. You never leave Herdr.
+
+This fork is the Gitview companion for [herdr++](https://github.com/reza-Abdollahi/herdr-plus).
+It keeps the upstream Gitview experience and adds the ecosystem's Change
+Diagrams entry point, fold-preserving refreshes and a watch filter for Git's
+fsmonitor files. The diagram action links to
+[`herdr-plus-change-diagrams`](https://github.com/reza-Abdollahi/herdr-plus/tree/main/herdr-plus-change-diagrams)
+and uses the same glyph as
+[`herdr-plus-diagrams`](https://github.com/reza-Abdollahi/herdr-plus/tree/main/herdr-plus-diagrams).
 
 > [!TIP]
 > Using the **herdr TUI** (terminal)? Its guide is [TUI.md](TUI.md).
